@@ -89,15 +89,18 @@ and the delivery says so.
 
 ### The period so far
 
-The run started on 2026-11-19 00:47 UTC (`docs/LAB-14-CORE.md`). On 2026-11-27, the status on the
-lab machine and the hourly series saved that day gave:
+The run started on 2026-11-19 00:47 UTC (`docs/LAB-14-CORE.md`). The hourly series saved on
+2026-11-27 give, through `make slo-partial-report`:
 
-| SLO | Target | 2026-11-19 00:47 → 2026-11-27 UTC (8.96 days, 215 hourly samples) |
+| SLO | Target | 2026-11-19 00:47 → 2026-11-27 23:00 UTC (8.96 days, 215 of 215 hours recorded) |
 |---|---|---|
-| eop-server success ratio | ≥ 99.9 % | 100 % (about 6,500 requests an hour, none failed) |
-| Error budget left | > 0 | 100 % |
-| API gateway success ratio (no 5xx) | ≥ 99.9 % | 100 %: no 5xx was recorded in the period |
-| Availability (`up`) | ≥ 99.9 % | 100 % for each of the 6 jobs: eop-server, hpc-engine, api-gateway, slo-traffic, mttr-watcher, edge-ingestor |
+| eop-server success ratio | ≥ 99.9 % | 100.000 %: 1,392,538 requests (6,477 an hour), none failed |
+| Error budget left | > 0 | 100.000 % |
+| API gateway success ratio (no 5xx) | ≥ 99.9 % | 100.000 %: 929,223 requests, no 5xx |
+| Availability (`up`) | ≥ 99.9 % | 100.000 % for each of the 6 jobs: api-gateway, edge-ingestor, eop-server, hpc-engine, mttr-watcher, slo-traffic |
+
+No hour is missing. The 5xx rule recorded nothing in that period (finding 3 of
+`docs/LAB-14-CORE.md`), which with the gateway's request counters means no 5xx at all.
 
 #### Events of the period
 
@@ -105,9 +108,16 @@ lab machine and the hourly series saved that day gave:
 |---|---|---|
 | 2026-11-19 00:47 | Start of the run (`scripts/lab.sh start`) | Start of the SLO period |
 | 2026-11-27 23:57 | First extraction, with the old readers | None: it found the read bugs (`docs/LAB-14-CORE.md`) |
-| 2026-11-28 ~00:38 | `scripts/lab.sh update` to the fixes: every EOP Deployment restarted (eop-server with its 2 replicas one at a time) | 6 failed synthetic requests out of 958 in the following 10 minutes, the first failures of the run. To be checked in the next extraction: whether they reached eop-server or the gateway as errors (`eop:requests_success`, `eop:gateway_success`) or only the client (`eop_traffic_requests_total`) |
+| 2026-11-28 ~00:38 | `scripts/lab.sh update` to the fixes: every EOP Deployment restarted (eop-server with its 2 replicas one at a time, slo-traffic too) | 6 failed synthetic requests, the first failures of the run, all `REGISTER` between 00:41 and 00:42 UTC: the new slo-traffic Pod registering its 3 nodes again, with backoff, while eop-server rolled. Heartbeats, gateway reads and graph analyses had no error and the gateway no 5xx (TSDB snapshot of 00:48 UTC). See below |
 | 2026-11-28 00:45:08 | Prometheus and Grafana restarted by hand to load the new configuration and rules | About 1–2 minutes without scrapes |
 | 2026-12-19 00:47 | Planned end of the 30 days (2026-12-18 21:47 ART) | |
+
+The 6 `REGISTER` errors also reached eop-server: its `eop_requests_total{command="REGISTER",result="ERROR"}`
+counters went to 9 across the four Pods involved. They are not in `eop:requests_success:ratio30d`,
+because each was the first error of its Pod, so it created the series, and `increase()` does not
+count the first value of a new series. Counted, they would take the success ratio of the period to
+99.9994 %, still above the SLO. The report states them anyway, and eop-server should create its
+`result="ERROR"` counters at 0 when it starts, so a future first error is counted.
 
 The table above covers up to the first extraction, before these restarts. The restarts are
 maintenance of the measurement itself, not a failure of the product, but they count against the SLO
