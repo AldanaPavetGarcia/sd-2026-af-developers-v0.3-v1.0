@@ -13,7 +13,7 @@ All notable changes to the EOP Server Node Registry project will be documented i
 
 - **A command left without `\n` when a client closed could be answered to another client (#71):** the server queued it and closed the socket at once, so a new connection could get the same fd before the worker wrote the answer. The session now stays open, out of the poll set, until the worker has answered, which also makes a half-closed client (`printf 'LIST_NODES' | nc`) get its answer.
 
-## [0.3.0] - 2026-12-01
+## [0.3.0] - date set when release/0.3.0 is cut
 
 Public API & Safe Delivery (Milestone 3): a versioned REST API in front of the EOP server, canary and blue-green delivery of that API, and logs centralized in Loki and correlated with traces.
 
