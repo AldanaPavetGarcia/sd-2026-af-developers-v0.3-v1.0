@@ -322,6 +322,20 @@ services:
     depends_on:
       - mosquitto
 
+  # A simulated bunker: the native_sim firmware (ADR-014). Behind a profile because the image
+  # builds Zephyr: docker compose --profile edge up -d eop-edge
+  eop-edge:
+    <<: *common
+    profiles: ["edge"]
+    build:
+      context: .
+      dockerfile: firmware/eop-edge/Dockerfile
+    image: eop-edge:local
+    container_name: eop-edge
+    command: ["--broker-host=mosquitto", "--node-id=vault-101", "--bunker-name=Vault-101"]
+    depends_on:
+      - mosquitto
+
   # US-205 (#43): Prometheus + Grafana, scraping eop-server's /metrics (#42) and provisioning
   # the dashboards already versioned under monitoring/grafana/ (#38, #39). Not chained to
   # eop-server via depends_on — Prometheus tolerates a target being down at scrape time, no

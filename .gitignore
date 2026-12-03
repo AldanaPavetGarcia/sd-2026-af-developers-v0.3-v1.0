@@ -75,3 +75,5 @@ __pycache__/
 certs/
 slo-run-export/
 evidence/
+# Site-specific firmware settings (WiFi credentials): never committed.
+firmware/eop-edge/*.local.conf
