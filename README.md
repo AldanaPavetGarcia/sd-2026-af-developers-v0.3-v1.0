@@ -97,6 +97,10 @@ and must run on a cluster without EOP, for example a second minikube profile (`m
 eop-clean`, then load the images with `minikube -p eop-clean image load`). Never run it, nor
 `kubectl delete -k deploy/production`, on a cluster whose data must be kept (the 30-day SLO run).
 
+Verified on a clean cluster on 2026-11-18 (14-core machine, minikube 10 CPUs / 12 GB, images
+preloaded, `scripts/lab.sh ready-time`): every workload Ready 75 s after the apply, and
+`make smoke-test-prod` passed 6 of 6.
+
 Access: `kubectl port-forward svc/grafana 3000:3000` (dashboards in the **EOP** folder),
 `kubectl port-forward svc/api-gateway 8080:80` (`/v1/...`), `kubectl port-forward svc/signoz
 3301:8080` (traces, http://localhost:3301). Edge devices connect to the broker's TLS listener on the node's port 30883;
