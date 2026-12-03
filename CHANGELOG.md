@@ -4,7 +4,7 @@ All notable changes to the EOP Server Node Registry project will be documented i
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-01
+## [0.3.0] - date set when release/0.3.0 is cut
 
 Public API & Safe Delivery (Milestone 3): a versioned REST API in front of the EOP server, canary and blue-green delivery of that API, and logs centralized in Loki and correlated with traces.
 
