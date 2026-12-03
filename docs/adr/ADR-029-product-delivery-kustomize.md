@@ -22,8 +22,8 @@ What exists after v0.3:
 
 ## Decision
 
-1. **Kustomize, not Helm.** One overlay, `k8s/overlays/production`, is the product:
-   `kubectl apply -k k8s/overlays/production` deploys the whole v1.0 stack. It composes the
+1. **Kustomize, not Helm.** One overlay, `deploy/production`, is the product:
+   `kubectl apply -k deploy/production` deploys the whole v1.0 stack. It composes the
    existing directories as bases, so the canary and blue-green procedures of ADR-011 keep working on
    the deployed product.
 2. **One configuration file:** `config/production.env` (ports, retention periods, SLO and alert
