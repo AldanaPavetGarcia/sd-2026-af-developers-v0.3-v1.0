@@ -4,9 +4,9 @@ All notable changes to the EOP Server Node Registry project will be documented i
 
 ## [Unreleased]
 
-## [1.0.0] - date set when release/1.0.0 is cut
+## [1.0.0] - 2026-12-04
 
-Edge Integration & Product Delivery (Milestone 4): ZephyrOS bunker devices publish telemetry over MQTT, buffer it while offline and recover from hung threads; an edge ingestor brings it into the EOP server exactly once; two server replicas share the node registry so a Pod crash costs under 200 ms of service; and EOP v1.0 deploys with one command and demonstrates its SLA live. Known limitations: [`docs/release-1.0.0-known-limitations.md`](docs/release-1.0.0-known-limitations.md). The firmware entries (US-401..US-403, #68–#70) and the v1.0 ADRs (#66) arrive through their own stack (#77–#80) and join this section when both stacks are merged.
+Edge Integration & Product Delivery (Milestone 4): ZephyrOS bunker devices publish telemetry over MQTT, buffer it while offline and recover from hung threads; an edge ingestor brings it into the EOP server exactly once; two server replicas share the node registry so a Pod crash costs under 200 ms of service; and EOP v1.0 deploys with one command and demonstrates its SLA live. Known limitations: [`docs/release-1.0.0-known-limitations.md`](docs/release-1.0.0-known-limitations.md).
 
 ### Added
 
