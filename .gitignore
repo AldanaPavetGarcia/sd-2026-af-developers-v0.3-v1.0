@@ -25,6 +25,8 @@
 # Fortran module files
 *.mod
 *.smod
+# ...but not Go module definitions
+!go.mod
 
 # Compiled Static libraries
 *.lai
@@ -42,8 +44,36 @@
 
 # ---- Extra (optional)
 build/
+*.gcov
 .vscode/
 .idea/
 cmake-build-*/
 compile_commands.json
 _assets/
+
+# archivos de testeo local
+build_local/
+build_ci_local/
+build-bench/
+# Created by `make tsan`, which builds into its own tree so the sanitizer flags do not
+# leak into build/.
+build-tsan/
+coverage_html/
+run_ci_local.sh
+llvm-gcov.sh
+coverage_summary.txt
+coverage.info
+connections.json
+connections.log
+# Runtime logs written by eop_server (SW-Agreement forbids committing logs)
+logs/
+
+# Python bytecode (benchmark_report.py y sus tests)
+__pycache__/
+
+# TLS material of the edge broker (scripts/edge-certs.sh): private keys never enter git.
+certs/
+slo-run-export/
+evidence/
+# Site-specific firmware settings (WiFi credentials): never committed.
+firmware/eop-edge/*.local.conf

@@ -1,0 +1,24 @@
+global:
+  # ADR-009 evaluates the C++ core server SLO (P99 < 200ms) over a 5-minute rolling window;
+  # 15s keeps enough resolution for that window without over-scraping a low-traffic target.
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: eop-server
+    static_configs:
+      - targets: ["eop-server:9100"]
+  # hpc-engine is intentionally NOT scraped here: it has no docker-compose service (K8s-only
+  # workload by design, see #16 — Deployment + batch Job, nothing in docker-compose.yml). Its
+  # /metrics is scraped in k8s/prometheus-configmap.yaml instead, via pod-annotation discovery
+  # (kubernetes_sd_configs), since that's the only environment it actually runs in.
+  # API gateway (US-301..US-303): request metrics and circuit breaker state. In K8s the gateway
+  # pods are discovered by annotation like the other annotated pods.
+  - job_name: api-gateway
+    static_configs:
+      - targets: ["api-gateway:9100"]
+  # Edge ingestor (US-404, US-405): edge message counters, end-to-end latency and device health.
+  # In K8s it is discovered by annotation like the other annotated pods.
+  - job_name: edge-ingestor
+    static_configs:
+      - targets: ["edge-ingestor:9103"]
